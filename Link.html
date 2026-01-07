@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>SG.SENSI</title>
+  <link rel="icon" href="C:\Users\SATHYA\Downloads\WhatsApp Image 2025-07-28 at 09.00.41.jpeg" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: url('anime-girl-kimono-misty-lake.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      margin: 50px auto;
+      padding: 30px;
+      max-width: 600px;
+      background-color: rgba(0, 0, 0, 0.7);
+      border-radius: 20px;
+      box-shadow: 0 0 25px #0ff;
+    }
+
+    .circle-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #ff00ff;
+      box-shadow: 0 0 20px #ff00ff;
+      margin: 20px auto;
+      display: block;
+    }
+
+    h1 {
+      text-shadow: 0 0 15px #00ffff;
+    }
+
+    select, input, button {
+      width: 80%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      background-color: #111;
+      color: white;
+    }
+
+    input {
+      box-shadow: 0 0 10px #ff00ff;
+    }
+
+    select {
+      box-shadow: 0 0 10px #00ffcc;
+    }
+
+    button {
+      background-color: #00ffff;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 10px #00ffff;
+    }
+
+    button:hover {
+      background-color: white;
+    }
+
+    #output {
+      margin-top: 20px;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      box-shadow: 0 0 20px #00ffcc;
+    }
+
+    #visitCount {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #00ffcc;
+      text-shadow: 0 0 5px #00ffff;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔊 Background Music -->
+  <audio autoplay loop>
+    <source src="C:\Users\SATHYA\Downloads\WhatsApp Video 2025-07-28 at 09.16.43.mp4" type="audio/mpeg">
+  </audio>
+
+  <!-- 🔵 Circle Image -->
+  <img src="C:\Users\SATHYA\Downloads\WhatsApp Image 2025-07-28 at 09.00.41.jpeg" alt="Profile" class="circle-img" />
+
+  <div class="container">
+    <h1>SINGLE GAMING SENSI PACK</h1>
+
+    
+    <select id="brand">
+      <option value="">Select Mobile Brand</option>
+      <option value="iPhone">iPhone</option>
+      <option value="Samsung">Samsung</option>
+      <option value="Redmi">Redmi</option>
+      <option value="Oppo">Oppo</option>
+      <option value="Vivo">Vivo</option>
+      <option value="iQOO">iQOO</option>
+      <option value="Realme">Realme</option>
+      <option value="Poco">Poco</option>
+      <option value="Google">Google</option>
+      <option value="Nothing">Nothing</option>
+      <option value="Honor">Honor</option>
+      <option value="Infinix">Infinix</option>
+      <option value="OnePlus">OnePlus</option>
+      <option value="Moto">Moto</option>
+    </select>
+
+    <select id="ram">
+      <option value="">Select RAM</option>
+      <option value="2GB">2GB</option>
+      <option value="3GB">3GB</option>
+      <option value="4GB">4GB</option>
+      <option value="6GB">6GB</option>
+      <option value="8GB+">8GB+</option>
+      
+    </select>
+
+    <button onclick="showSensitivity()">Show Sensitivity</button>
+    <button onclick="window.location.href='advance.html'">Advance Setting</button>
+
+    <div id="output"></div>
+    <div id="visitCount"></div>
+  </div>
+
+  <script>
+    // Sensitivity values
+  
+      const sensitivityData = {
+        Samsung: {
+          "2GB": "General: 200,Red Dot: 195,2xScope:195,4xScope:190,Sniper:200 ",
+          "3GB": "General: 190, Red Dot: 195, 2xScope: 195, 4xScope: 190, Sniper:190 ",
+          "4GB": "General: 180, Red Dot: 185, 2xScope: 190, 4xScope: 190, Sniper: 185",
+          "6GB": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          "8GB+": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          
+        },
+        Realme: {
+          "2GB": "General: 185, Red Dot: 188, 2xScope: 184, 4xScope: 182, Sniper:180 ",
+          "3GB": "General: 190, Red Dot: 194, 2xScope: 188, 4xScope: 185, Sniper:182 ",
+          "4GB": "General: 195, Red Dot: 198, 2xScope: 192, 4xScope: 189, Sniper: 185",
+          "6GB": "General: 198, Red Dot: 200, 2xScope: 195, 4xScope: 192, Sniper: 188",
+          "8GB+": "General: 200, Red Dot: 200, 2xScope: 198, 4xScope: 195, Sniper: 190",
+        },
+        Xiaomi: {
+          "2GB": "General: 185, Red Dot: 188, 2xScope: 182, 4xScope: 180, Sniper:180 ",
+          "3GB": "General: 188, Red Dot: 192, 2xScope: 186, 4xScope: 183, Sniper:182 ",
+          "4GB": "General: 192, Red Dot: 196, 2xScope: 190, 4xScope: 186, Sniper: 184",
+          "6GB": "General: 196, Red Dot: 198, 2xScope: 194, 4xScope: 190, Sniper: 188",
+          "8GB+": "General: 198, Red Dot: 200, 2xScope: 196, 4xScope: 193, Sniper: 190",
+        },
+        iPhone: {
+          "2GB": "General: 100, Red Dot: 90, 2xScope: 85, 4xScope: 80, Sniper:75 ",
+          "3GB": "General: 100, Red Dot: 90, 2xScope: 85, 4xScope: 80, Sniper:75 ",
+          "4GB": "General: 105, Red Dot: 95, 2xScope: 90, 4xScope: 85, Sniper: 80",
+          "6GB": "General: 95, Red Dot: 90, 2xScope: 75, 4xScope: 65, Sniper: 50",
+          "8GB+": "General: 90, Red Dot: 20, 2xScope: 85, 4xScope: 80, Sniper: 40",
+        },
+        Redmi: {
+          "2GB": "General: 185, Red Dot: 188, 2xScope: 182, 4xScope: 180, Sniper:180 ",
+          "3GB": "General: 188, Red Dot: 192, 2xScope: 186, 4xScope: 183, Sniper:182 ",
+          "4GB": "General: 192, Red Dot: 196, 2xScope: 190, 4xScope: 186, Sniper: 184",
+          "6GB": "General: 196, Red Dot: 198, 2xScope: 194, 4xScope: 190, Sniper: 188",
+          "8GB+": "General: 198, Red Dot: 200, 2xScope: 196, 4xScope: 193, Sniper: 190",
+         },
+        Oppo: {
+          "2GB": "General: 185, Red Dot: 188, 2xScope: 182, 4xScope: 180, Sniper:180 ",
+          "3GB": "General: 188, Red Dot: 192, 2xScope: 186, 4xScope: 183, Sniper:182 ",
+          "4GB": "General: 192, Red Dot: 196, 2xScope: 190, 4xScope: 186, Sniper: 184",
+          "6GB": "General: 196, Red Dot: 198, 2xScope: 194, 4xScope: 190, Sniper: 188",
+          "8GB+": "General: 198, Red Dot: 200, 2xScope: 196, 4xScope: 193, Sniper: 190",
+          },
+        Vivo: {
+          "2GB": "General: 185, Red Dot: 188, 2xScope: 184, 4xScope: 182, Sniper:180 ",
+          "3GB": "General: 190, Red Dot: 194, 2xScope: 188, 4xScope: 185, Sniper:182 ",
+          "4GB": "General: 195, Red Dot: 198, 2xScope: 192, 4xScope: 189, Sniper: 185",
+          "6GB": "General: 198, Red Dot: 200, 2xScope: 195, 4xScope: 192, Sniper: 188",
+          "8GB+": "General: 200, Red Dot: 200, 2xScope: 198, 4xScope: 195, Sniper: 190",
+        },
+        iQOO: {
+          "2GB": "General: 185, Red Dot: 188, 2xScope: 184, 4xScope: 182, Sniper:180 ",
+          "3GB": "General: 190, Red Dot: 194, 2xScope: 188, 4xScope: 185, Sniper:182 ",
+          "4GB": "General: 195, Red Dot: 198, 2xScope: 192, 4xScope: 189, Sniper: 185",
+          "6GB": "General: 198, Red Dot: 200, 2xScope: 195, 4xScope: 192, Sniper: 188",
+          "8GB+": "General: 200, Red Dot: 200, 2xScope: 198, 4xScope: 195, Sniper: 190",
+        },
+        Poco: {
+          "2GB": "General: 185, Red Dot: 188, 2xScope: 184, 4xScope: 182, Sniper:180 ",
+          "3GB": "General: 190, Red Dot: 194, 2xScope: 188, 4xScope: 185, Sniper:182 ",
+          "4GB": "General: 195, Red Dot: 198, 2xScope: 192, 4xScope: 189, Sniper: 185",
+          "6GB": "General: 198, Red Dot: 200, 2xScope: 195, 4xScope: 192, Sniper: 188",
+          "8GB+": "General: 200, Red Dot: 200, 2xScope: 198, 4xScope: 195, Sniper: 190",
+        },
+        Google: {
+          "2GB": "General: 185, Red Dot: 188, 2xScope: 184, 4xScope: 182, Sniper:180 ",
+          "3GB": "General: 190, Red Dot: 194, 2xScope: 188, 4xScope: 185, Sniper:182 ",
+          "4GB": "General: 195, Red Dot: 198, 2xScope: 192, 4xScope: 189, Sniper: 185",
+          "6GB": "General: 198, Red Dot: 200, 2xScope: 195, 4xScope: 192, Sniper: 188",
+          "8GB+": "General: 200, Red Dot: 200, 2xScope: 198, 4xScope: 195, Sniper: 190",
+        },
+        Nothing: {
+          "2GB": "General: 185, Red Dot: 188, 2xScope: 184, 4xScope: 182, Sniper:180 ",
+          "3GB": "General: 190, Red Dot: 194, 2xScope: 188, 4xScope: 185, Sniper:182 ",
+          "4GB": "General: 195, Red Dot: 198, 2xScope: 192, 4xScope: 189, Sniper: 185",
+          "6GB": "General: 198, Red Dot: 200, 2xScope: 195, 4xScope: 192, Sniper: 188",
+          "8GB+": "General: 200, Red Dot: 200, 2xScope: 198, 4xScope: 195, Sniper: 190",
+        },
+        Honor: {
+          "2GB": "General: 200,Red Dot: 195,2xScope:195,4xScope:190,Sniper:200 ",
+          "3GB": "General: 190, Red Dot: 195, 2xScope: 195, 4xScope: 190, Sniper:190 ",
+          "4GB": "General: 180, Red Dot: 185, 2xScope: 190, 4xScope: 190, Sniper: 185",
+          "6GB": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          "8GB+": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          
+        },
+        Infinix: {
+          "2GB": "General: 200,Red Dot: 195,2xScope:195,4xScope:190,Sniper:200 ",
+          "3GB": "General: 190, Red Dot: 195, 2xScope: 195, 4xScope: 190, Sniper:190 ",
+          "4GB": "General: 180, Red Dot: 185, 2xScope: 190, 4xScope: 190, Sniper: 185",
+          "6GB": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          "8GB+": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          
+        },
+        OnePlus: {
+          "2GB": "General: 200,Red Dot: 195,2xScope:195,4xScope:190,Sniper:200 ",
+          "3GB": "General: 190, Red Dot: 195, 2xScope: 195, 4xScope: 190, Sniper:190 ",
+          "4GB": "General: 180, Red Dot: 185, 2xScope: 190, 4xScope: 190, Sniper: 185",
+          "6GB": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          "8GB+": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          
+        },
+        Moto: {
+          "2GB": "General: 200,Red Dot: 195,2xScope:195,4xScope:190,Sniper:200 ",
+          "3GB": "General: 190, Red Dot: 195, 2xScope: 195, 4xScope: 190, Sniper:190 ",
+          "4GB": "General: 180, Red Dot: 185, 2xScope: 190, 4xScope: 190, Sniper: 185",
+          "6GB": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          "8GB+": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          
+        },
+        Samsung: {
+          "2GB": "General: 200,Red Dot: 195,2xScope:195,4xScope:190,Sniper:200 ",
+          "3GB": "General: 190, Red Dot: 195, 2xScope: 195, 4xScope: 190, Sniper:190 ",
+          "4GB": "General: 180, Red Dot: 185, 2xScope: 190, 4xScope: 190, Sniper: 185",
+          "6GB": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          "8GB+": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          
+        },
+        Samsung: {
+          "2GB": "General: 200,Red Dot: 195,2xScope:195,4xScope:190,Sniper:200 ",
+          "3GB": "General: 190, Red Dot: 195, 2xScope: 195, 4xScope: 190, Sniper:190 ",
+          "4GB": "General: 180, Red Dot: 185, 2xScope: 190, 4xScope: 190, Sniper: 185",
+          "6GB": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          "8GB+": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          
+        },
+        Samsung: {
+          "2GB": "General: 200,Red Dot: 195,2xScope:195,4xScope:190,Sniper:200 ",
+          "3GB": "General: 190, Red Dot: 195, 2xScope: 195, 4xScope: 190, Sniper:190 ",
+          "4GB": "General: 180, Red Dot: 185, 2xScope: 190, 4xScope: 190, Sniper: 185",
+          "6GB": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          "8GB+": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          
+        },
+        Samsung: {
+          "2GB": "General: 200,Red Dot: 195,2xScope:195,4xScope:190,Sniper:200 ",
+          "3GB": "General: 190, Red Dot: 195, 2xScope: 195, 4xScope: 190, Sniper:190 ",
+          "4GB": "General: 180, Red Dot: 185, 2xScope: 190, 4xScope: 190, Sniper: 185",
+          "6GB": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          "8GB+": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          
+        },
+        Samsung: {
+          "2GB": "General: 200,Red Dot: 195,2xScope:195,4xScope:190,Sniper:200 ",
+          "3GB": "General: 190, Red Dot: 195, 2xScope: 195, 4xScope: 190, Sniper:190 ",
+          "4GB": "General: 180, Red Dot: 185, 2xScope: 190, 4xScope: 190, Sniper: 185",
+          "6GB": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          "8GB+": "General: 165, Red Dot: 170, 2xScope: 185, 4xScope: 180, Sniper: 175",
+          
+        },
+      };
+
+    function showSensitivity() {
+      const brand = document.getElementById("brand").value;
+      const ram = document.getElementById("ram").value;
+      const output = document.getElementById("output");
+
+      if (brand && ram && sensitivityData[brand] && sensitivityData[brand][ram]) {
+        output.innerHTML = `<strong>${brand} (${ram}) Sensitivity:</strong><br>${sensitivityData[brand][ram]}`;
+      } else {
+        output.innerHTML = '❌ Please select both brand and RAM.';
+      }
+    }
+
+    // 🔢 Visit Counter
+    function updateVisitCount() {
+      let count = localStorage.getItem('visitCount') || 0;
+      count++;
+      localStorage.setItem('visitCount', count);
+      document.getElementById('visitCount').innerHTML = `👁️ Visit Count: ${count}`;
+    }
+
+    updateVisitCount();
+  </script>
+
+</body>
+</html>
